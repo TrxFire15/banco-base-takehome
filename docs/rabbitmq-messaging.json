@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RabbitMQ Messaging Specification",
+  "description": "Exchange, queue, routing key, and message definitions for payment status change events",
+  "topology": {
+    "producer": "banco-base-takehome-backend",
+    "exchange": "banco-base-takehome.payment.events",
+    "routingKey": "banco-base-takehome.payment.status.changed",
+    "consumers": [
+      "PaymentNotificationConsumer",
+      "PaymentAuditConsumer"
+    ]
+  },
+  "exchange": {
+    "name": "banco-base-takehome.payment.events",
+    "type": "topic",
+    "durable": true,
+    "autoDelete": false
+  },
+  "routingKeys": [
+    {
+      "key": "banco-base-takehome.payment.status.changed",
+      "description": "Published when a payment status changes"
+    }
+  ],
+  "queues": [
+    {
+      "name": "banco-base-takehome.payment.notification.queue",
+      "durable": true,
+      "binding": {
+        "exchange": "banco-base-takehome.payment.events",
+        "routingKey": "banco-base-takehome.payment.status.changed"
+      },
+      "consumer": "PaymentNotificationConsumer",
+      "consumerName": "payment-notification",
+      "purpose": "Send notifications after status changes"
+    },
+    {
+      "name": "banco-base-takehome.payment.audit.queue",
+      "durable": true,
+      "binding": {
+        "exchange": "banco-base-takehome.payment.events",
+        "routingKey": "banco-base-takehome.payment.status.changed"
+      },
+      "consumer": "PaymentAuditConsumer",
+      "consumerName": "payment-audit",
+      "purpose": "Record audit trail for status changes"
+    }
+  ],
+  "message": {
+    "contentType": "application/json",
+    "eventType": "PAYMENT_STATUS_CHANGED",
+    "schema": {
+      "type": "object",
+      "required": [
+        "eventId",
+        "eventType",
+        "occurredAt",
+        "paymentId",
+        "previousStatus",
+        "newStatus",
+        "concept",
+        "amount",
+        "payer",
+        "payee"
+      ],
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Unique event identifier used for idempotent consumption"
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["PAYMENT_STATUS_CHANGED"]
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "paymentId": {
+          "type": "string"
+        },
+        "previousStatus": {
+          "type": "string",
+          "enum": ["PENDING", "PROCESSING", "COMPLETED", "FAILED", "CANCELLED"]
+        },
+        "newStatus": {
+          "type": "string",
+          "enum": ["PENDING", "PROCESSING", "COMPLETED", "FAILED", "CANCELLED"]
+        },
+        "concept": {
+          "type": "object",
+          "properties": {
+            "value": { "type": "string" }
+          }
+        },
+        "amount": {
+          "type": "object",
+          "properties": {
+            "value": { "type": "number" }
+          }
+        },
+        "payer": {
+          "type": "object",
+          "properties": {
+            "value": { "type": "string" }
+          }
+        },
+        "payee": {
+          "type": "object",
+          "properties": {
+            "value": { "type": "string" }
+          }
+        }
+      }
+    },
+    "example": {
+      "eventId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "eventType": "PAYMENT_STATUS_CHANGED",
+      "occurredAt": "2026-07-31T04:15:10.103Z",
+      "paymentId": "ccab1ef0-3c14-4c83-9c3c-18191f469cf3",
+      "previousStatus": "PENDING",
+      "newStatus": "PROCESSING",
+      "concept": { "value": "Hardware purchase" },
+      "amount": { "value": 1500.00 },
+      "payer": { "value": "Antonio Pérez" },
+      "payee": { "value": "Tech Store" }
+    }
+  },
+  "idempotency": {
+    "collection": "processed_events",
+    "key": "eventId + consumerName",
+    "description": "Each consumer tracks processed events to prevent duplicate side effects on redelivery"
+  },
+  "managementUi": {
+    "url": "http://localhost:15672",
+    "username": "guest",
+    "password": "guest"
+  }
+}

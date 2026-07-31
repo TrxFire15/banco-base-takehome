@@ -1,0 +1,20 @@
+{
+  "errors": {
+    "payment_not_found": "Payment not found",
+    "invalid_status_transition": "Invalid status transition",
+    "invalid_credentials": "Invalid credentials",
+    "concurrent_update": "Payment was modified by another request",
+    "internal_server_error": "Internal server error"
+  },
+  "validation": {
+    "concept_required": "Concept is required",
+    "concept_length": "Concept must be between 3 and 100 characters",
+    "product_quantity_min": "Product quantity must be at least 1",
+    "payer_required": "Payer is required",
+    "payee_required": "Payee is required",
+    "amount_min": "Amount must be greater than zero",
+    "status_required": "Status is required",
+    "username_required": "Username is required",
+    "password_required": "Password is required"
+  }
+}

@@ -1,0 +1,77 @@
+services:
+  banco-base-takehome-mongodb:
+    image: mongo:6.0
+    container_name: banco-base-takehome-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - banco_base_takehome_mongodb_data:/data/db
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  banco-base-takehome-rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    container_name: banco-base-takehome-rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  banco-base-takehome-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: banco-base-takehome-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      MONGODB_URI: mongodb://banco-base-takehome-mongodb:27017/banco_base_takehome
+      RABBITMQ_HOST: banco-base-takehome-rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: guest
+      RABBITMQ_PASSWORD: guest
+      JWT_SECRET: ZmFrZS1zZWNyZXQta2V5LWZvci1kZXYtZW52aXJvbm1lbnQtdGhpcy1tdXN0LWJlLWxvbmc=
+      CORS_ALLOWED_ORIGINS: http://localhost:3000
+    depends_on:
+      banco-base-takehome-mongodb:
+        condition: service_healthy
+      banco-base-takehome-rabbitmq:
+        condition: service_healthy
+
+  banco-base-takehome-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8080
+    container_name: banco-base-takehome-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8080
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    depends_on:
+      banco-base-takehome-backend:
+        condition: service_healthy
+
+volumes:
+  banco_base_takehome_mongodb_data:

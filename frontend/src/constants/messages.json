@@ -1,0 +1,100 @@
+{
+  "app": {
+    "title": "Payment Management",
+    "subtitle": "Payments"
+  },
+  "auth": {
+    "title": "Sign in",
+    "description": "Enter your credentials to access the system. (admin/admin123)",
+    "panelDescription": "Internal platform for payment registration, status tracking, and operations review.",
+    "panelFooter": "Authorized personnel only",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "loginSuccess": "Signed in",
+    "loginFailed": "Sign in failed"
+  },
+  "nav": {
+    "signOut": "Sign out"
+  },
+  "payments": {
+    "title": "Payments",
+    "description": "Overview of registered transactions and their current status.",
+    "refresh": "Refresh",
+    "newPayment": "New payment",
+    "totalPayments": "Total",
+    "pending": "Pending",
+    "completed": "Completed",
+    "listTitle": "Payments",
+    "listDescription": "Sorted by most recent update",
+    "loading": "Loading...",
+    "empty": "No payments",
+    "concept": "Concept",
+    "payer": "Payer",
+    "payee": "Payee",
+    "amount": "Amount",
+    "status": "Status",
+    "updated": "Updated",
+    "actions": "Actions",
+    "changeStatus": "Change status",
+    "view": "View",
+    "products": "product(s)",
+    "createSuccess": "Payment created",
+    "createFailed": "Create failed",
+    "updateSuccess": "Status updated",
+    "updateFailed": "Update failed",
+    "loadFailed": "Load failed",
+    "verifyFailed": "Status verification failed",
+    "filterStatus": "Filter by status",
+    "allStatuses": "All statuses",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {current} of {total}",
+    "showing": "Showing {from}–{to} of {total}"
+  },
+  "detailDialog": {
+    "title": "Payment detail",
+    "description": "Payment record and live status verification.",
+    "verifiedStatus": "Verified status (API)",
+    "notVerified": "Not verified yet",
+    "verify": "Verify status",
+    "verifying": "Verifying...",
+    "close": "Close"
+  },
+  "createDialog": {
+    "title": "New payment",
+    "description": "Payment details",
+    "concept": "Concept",
+    "productQuantity": "Quantity",
+    "totalAmount": "Amount",
+    "payer": "Payer",
+    "payee": "Payee",
+    "cancel": "Cancel",
+    "submit": "Create",
+    "submitting": "Saving..."
+  },
+  "statusDialog": {
+    "title": "Change status",
+    "description": "Select status",
+    "currentStatus": "Current",
+    "newStatus": "New status",
+    "selectStatus": "Select",
+    "noTransitions": "No transitions available",
+    "cancel": "Cancel",
+    "submit": "Update",
+    "submitting": "Updating..."
+  },
+  "statusLabels": {
+    "PENDING": "Pending",
+    "PROCESSING": "Processing",
+    "COMPLETED": "Completed",
+    "FAILED": "Failed",
+    "CANCELLED": "Cancelled"
+  },
+  "errors": {
+    "title": "Error",
+    "description": "Something went wrong",
+    "retry": "Retry"
+  }
+}

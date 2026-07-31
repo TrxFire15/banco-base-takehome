@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://banco-base-takehome/schemas/payment.json",
+  "title": "Payment",
+  "description": "MongoDB payments collection schema",
+  "type": "object",
+  "required": [
+    "concept",
+    "productQuantity",
+    "payer",
+    "payee",
+    "totalAmount",
+    "status"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "Unique payment identifier"
+    },
+    "concept": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 100
+    },
+    "productQuantity": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "payer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payee": {
+      "type": "string",
+      "minLength": 1
+    },
+    "totalAmount": {
+      "type": "number",
+      "minimum": 0.01
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PENDING", "PROCESSING", "COMPLETED", "FAILED", "CANCELLED"]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "type": "integer",
+      "description": "Optimistic locking version"
+    }
+  },
+  "additionalProperties": false
+}

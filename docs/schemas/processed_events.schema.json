@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "processed_events",
+  "type": "object",
+  "required": ["_id", "eventId", "consumerName", "processedAt"],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "eventId": {
+      "type": "string"
+    },
+    "consumerName": {
+      "type": "string"
+    },
+    "processedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
